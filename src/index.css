@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Kerala Agricultural Design System - Inspired by lush green fields and farmer prosperity */
+
+@layer base {
+  :root {
+    /* Agricultural Color Palette */
+    --background: 120 20% 98%;
+    --foreground: 120 15% 8%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 120 15% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 15% 8%;
+
+    /* Kerala Green - Primary brand color inspired by lush paddy fields */
+    --primary: 130 70% 35%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 130 60% 55%;
+
+    /* Earth Secondary - Rich soil colors */
+    --secondary: 35 45% 15%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Golden Harvest - Prosperity and growth */
+    --accent: 45 95% 60%;
+    --accent-foreground: 35 45% 15%;
+
+    /* Muted Earth Tones */
+    --muted: 120 15% 95%;
+    --muted-foreground: 120 10% 45%;
+
+    /* Alert Colors */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --warning: 35 100% 50%;
+    --success: 130 70% 45%;
+
+    --border: 120 20% 90%;
+    --input: 120 20% 94%;
+    --ring: 130 70% 35%;
+
+    --radius: 0.75rem;
+
+    /* Agricultural Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 50%, hsl(var(--accent)) 100%);
+    --gradient-field: linear-gradient(180deg, hsl(130 60% 55% / 0.1) 0%, hsl(130 40% 70% / 0.05) 100%);
+    --gradient-earth: linear-gradient(45deg, hsl(var(--secondary)) 0%, hsl(35 35% 25%) 100%);
+
+    /* Shadows with agricultural feel */
+    --shadow-soft: 0 4px 20px -2px hsl(130 30% 25% / 0.1);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.3);
+    --shadow-deep: 0 10px 40px -10px hsl(var(--secondary) / 0.4);
+
+    /* Smooth transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 120 25% 4%;
+    --foreground: 120 15% 95%;
+
+    --card: 120 20% 6%;
+    --card-foreground: 120 15% 95%;
+
+    --popover: 120 20% 6%;
+    --popover-foreground: 120 15% 95%;
+
+    --primary: 130 60% 55%;
+    --primary-foreground: 120 25% 4%;
+    --primary-glow: 130 70% 65%;
+
+    --secondary: 35 25% 25%;
+    --secondary-foreground: 120 15% 95%;
+
+    --muted: 120 15% 12%;
+    --muted-foreground: 120 10% 65%;
+
+    --accent: 45 85% 65%;
+    --accent-foreground: 35 45% 15%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 120 15% 95%;
+
+    --border: 120 15% 15%;
+    --input: 120 15% 15%;
+    --ring: 130 60% 55%;
+
+    /* Dark mode gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 50%, hsl(var(--accent)) 100%);
+    --gradient-field: linear-gradient(180deg, hsl(130 40% 15% / 0.3) 0%, hsl(130 30% 20% / 0.1) 100%);
+    --gradient-earth: linear-gradient(45deg, hsl(var(--secondary)) 0%, hsl(35 20% 35%) 100%);
+
+    --shadow-soft: 0 4px 20px -2px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.2);
+    --shadow-deep: 0 10px 40px -10px hsl(0 0% 0% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image: var(--gradient-field);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Agricultural animations */
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes grow {
+    0% {
+      transform: scale(0) rotate(-10deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.1) rotate(5deg);
+    }
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-grow {
+    animation: grow 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .animate-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .animate-shine::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    animation: shine 2s infinite;
+  }
+
+  /* 3D card effects */
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: var(--transition-smooth);
+  }
+
+  .card-3d:hover {
+    transform: rotateX(5deg) rotateY(5deg) translateZ(10px);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
