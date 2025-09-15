@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Home, HelpCircle, CheckCircle, Phone, Menu, X } from 'lucide-react';
+import { Home, HelpCircle, CheckCircle, Menu, X } from 'lucide-react';
 
 const FloatingNav = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -49,10 +49,6 @@ const FloatingNav = () => {
               <CheckCircle className="w-4 h-4" />
               <span className="text-sm font-medium">Solution</span>
             </button>
-            <Button variant="hero" size="sm">
-              <Phone className="w-4 h-4 mr-2" />
-              Contact
-            </Button>
           </div>
         </div>
       </nav>
@@ -96,12 +92,6 @@ const FloatingNav = () => {
                 <CheckCircle className="w-5 h-5" />
                 <span>Solution</span>
               </button>
-              <div className="pt-2 border-t border-border">
-                <Button variant="hero" size="sm" className="w-full">
-                  <Phone className="w-4 h-4 mr-2" />
-                  Contact
-                </Button>
-              </div>
             </div>
           </div>
         </div>
